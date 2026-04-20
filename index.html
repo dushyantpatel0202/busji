@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Where Is My Bus</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<div class="alarm-modal" id="alarmModal">
+		<div class="alarm-content">
+			<div class="alarm-icon">🚨</div>
+			<div class="alarm-title" id="alarmTitle">Station Alert!</div>
+			<div class="alarm-station" id="alarmStation"></div>
+			<div class="alarm-details" id="alarmDetails"></div>
+			<div class="alarm-bus-info" id="alarmBusInfo"></div>
+			<div class="alarm-btn-group">
+				<button class="alarm-btn alarm-btn-dismiss" id="alarmDismissBtn">Dismiss</button>
+				<button class="alarm-btn alarm-btn-track" id="alarmTrackBtn">Track Bus</button>
+			</div>
+		</div>
+	</div>
+
+	<div class="tracker-overlay" id="trackerOverlay">
+		<div class="tracker-overlay-inner">
+			<button class="tracker-back-btn" id="trackerCloseBtn">← Back</button>
+			<div class="tracker-overlay-header" id="trackerHeader"></div>
+			<div class="tracker-simulated-warning" id="trackerWarning">⚠️ This bus tracking is a simulated feature based on schedule timings. It may not reflect the bus's real-time location. <strong>Real-time tracking will be available soon.</strong></div>
+			<div class="tracker-status-box" id="trackerStatus"></div>
+			<div class="tracker-alarm-summary" id="trackerAlarmSummary"></div>
+			<div class="v-timeline" id="trackerTimeline"></div>
+		</div>
+	</div>
+
+	<div class="tracker-overlay" id="routeOverlay">
+		<div class="tracker-overlay-inner">
+			<button class="tracker-back-btn" id="routeCloseBtn">← Back</button>
+			<div class="tracker-overlay-header" id="routeHeader"></div>
+			<div class="tracker-status-box" id="routeStatus"></div>
+			<div class="route-line-panel" id="routeTimeline"></div>
+		</div>
+	</div>
+
+	<div class="tracker-overlay" id="adminOverlay">
+		<div class="tracker-overlay-inner">
+			<button class="tracker-back-btn" id="adminCloseBtn">← Back</button>
+			<div class="tracker-overlay-header" id="adminHeader"></div>
+			<div class="admin-content" id="adminContent"></div>
+		</div>
+	</div>
+
+	<main class="container">
+		<section class="hero">
+			<h1 id="heroTitle">Where Is My Bus - Raipur Route Finder</h1>
+			<p id="heroSubtitle">
+				Choose your boarding station and destination station to see all buses,
+				departure time, arrival time, and route details.
+			</p>
+			<div class="hero-actions">
+				<button id="busListBtn" class="bus-list-btn" type="button">Bus List</button>
+				<div class="hero-tools">
+					<button id="themeToggleBtn" class="theme-toggle" type="button" aria-label="Switch theme">
+						<span class="theme-toggle-icon" id="themeToggleIcon">☀</span>
+					</button>
+					<div class="lang-switch">
+						<label for="languageSelect" id="languageLabel">Language</label>
+						<select id="languageSelect" aria-label="Select language">
+							<option value="en">English</option>
+							<option value="hi">Hindi</option>
+						</select>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="search-panel">
+			<div class="grid">
+				<div>
+					<label for="startStation" id="startLabel">Starting Station</label>
+					<input id="startStation" list="startStationList" placeholder="Type or select start station" autocomplete="off" />
+					<datalist id="startStationList"></datalist>
+				</div>
+				<div class="swap-col">
+					<button id="swapStationsBtn" class="swap-btn" type="button" title="Swap starting and destination stations"><span class="swap-icon">⇅</span></button>
+				</div>
+				<div>
+					<label for="endStation" id="endLabel">Destination Station</label>
+					<input id="endStation" list="endStationList" placeholder="Type or select destination station" autocomplete="off" />
+					<datalist id="endStationList"></datalist>
+				</div>
+				<div>
+					<button id="searchBtn" type="button">Find Buses</button>
+				</div>
+			</div>
+
+			<div class="meta" id="metaText">10 buses available from Raipur, Chhattisgarh.</div>
+			<div class="error" id="errorText"></div>
+			<div class="results" id="results"></div>
+		</section>
+	</main>
+	<script src="script.js" defer></script>
+	<!-- Mobile Search Overlay -->
+<div class="search-overlay" id="searchOverlay" style="display:none">
+  <div class="input-container">
+    <input type="text" id="mobileStationInput" placeholder="Type station name..." autocomplete="off" />
+  </div>
+  <div class="suggestion-box" id="mobileSuggestionBox"></div>
+</div>
+</body>
+</html>

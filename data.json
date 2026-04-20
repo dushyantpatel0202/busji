@@ -1,0 +1,1311 @@
+{
+  "routeNumberingConfig": {
+    "locationCodeStartNumber": 1,
+    "locationCodeStep": 1,
+    "locationCodeWidth": 3,
+    "serialStartNumber": 1,
+    "serialStep": 1,
+    "serialWidth": 3,
+    "useStartLocationField": true,
+    "useFirstRouteStopAsStartLocation": true,
+    "useBusNumberDigitsAsFallback": false
+  },
+  "buses": [
+    {
+      "busType": "inter city",
+      "busNo": "city-1 railway station - pandri",
+      "state": "Chhattisgarh",
+      "district": "Durg",
+      "city": "Durg",
+      "routeNumber": "001001",
+      "busName": "Raipur-Durg Sample",
+      "origin": "Raipur",
+      "originDistrict": "Raipur",
+      "originCity": "Raipur",
+      "startLocation": "Tatibandh",
+      "internalDetails": {
+        "registrationNumber": "CG04PA3001",
+        "owner": {
+          "name": "Sample Owner One",
+          "mobiles": [
+            "9827003001",
+            "9131003001"
+          ]
+        },
+        "driver": {
+          "name": "Sample Driver One",
+          "mobiles": [
+            "7999003001",
+            "7899003001"
+          ]
+        },
+        "conductor": {
+          "name": "Sample Conductor One",
+          "mobiles": [
+            "9300003001",
+            "9090003001"
+          ]
+        }
+      },
+      "route": [
+        { "station": "Power House Chowk", "time": "06:30" },
+        { "station": "Gurunanak Chowk", "time": "06:55" },
+        { "station": "Bhagat Singh Chowk", "time": "07:10" },
+        { "station": "Dayalband Chowk", "time": "07:25" },
+        { "station": "Gandhi Chowk", "time": "07:40" },
+        { "station": "Shiv Talkies Chowk", "time": "07:50" },
+        { "station": "Agrasen Chowk", "time": "08:00" },
+        { "station": "Magarpara Chowk", "time": "08:10" },
+        { "station": "Bhartiya Nagar Chowk", "time": "08:20" },
+        { "station": "Maharana Pratap Chowk", "time": "08:30" },
+        { "station": "Mandir Chowk", "time": "08:40" },
+        { "station": "Swimming Pool", "time": "08:50" },
+        { "station": "Narmada Nagar Chowk", "time": "09:00" },
+        { "station": "Sakri", "time": "09:10" },
+        { "station": "Kanan Pandari", "time": "09:20" }
+      ],
+      "fareConfig": {
+        "defaultSegmentFare": 10,
+        "segmentFaresByStationPair": {
+          "Tatibandh->Kumhari": 10,
+          "Kumhari->Power House": 10,
+          "Power House->Supela": 10,
+          "Supela->Durg": 10
+        },
+        "directFaresByStationPair": {
+          "Tatibandh->Durg": 35
+        }
+      },
+      "daysOfOperation": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ]
+    },
+    {
+      "busNo": "RPS-B",
+      "state": "Chhattisgarh",
+      "district": "Bilaspur",
+      "city": "Bilaspur",
+      "routeNumber": "002001",
+      "busName": "Raipur-Bilaspur Sample",
+      "origin": "Raipur",
+      "originDistrict": "Raipur",
+      "originCity": "Raipur",
+      "startLocation": "Bus Stand",
+      "internalDetails": {
+        "registrationNumber": "CG10MB3002",
+        "owner": {
+          "name": "Sample Owner Two",
+          "mobiles": [
+            "9827003002",
+            "9131003002"
+          ]
+        },
+        "driver": {
+          "name": "Sample Driver Two",
+          "mobiles": [
+            "7999003002",
+            "7899003002"
+          ]
+        },
+        "conductor": {
+          "name": "Sample Conductor Two",
+          "mobiles": [
+            "9300003002",
+            "9090003002"
+          ]
+        }
+      },
+      "route": [
+        { "station": "Railway Station", "time": "07:00" },
+        { "station": "Titli Chowk", "time": "07:30" },
+        { "station": "Church Chowk", "time": "08:00" },
+        { "station": "Tarbahar Chowk", "time": "08:35" },
+        { "station": "CMD Chowk", "time": "09:20" },
+        { "station": "Bus Stand Chowk", "time": "09:30" },
+        { "station": "Agrasen Chowk", "time": "09:40" },
+        { "station": "Magarpara Chowk", "time": "09:50" },
+        { "station": "Indu Chowk", "time": "10:00" },
+        { "station": "Mandir Chowk", "time": "10:10" },
+        { "station": "Nehru Chowk", "time": "10:20" },
+        { "station": "Mahamaya Chowk", "time": "10:30" },
+        { "station": "Nutan Chowk", "time": "10:40" },
+        { "station": "Behetarai", "time": "10:50" },
+        { "station": "Vasant Vihar", "time": "11:00" },
+        { "station": "Mopka Chowk", "time": "11:10" },
+        { "station": "Village Mopka", "time": "11:20" }
+      ],
+      "fareConfig": {
+        "defaultSegmentFare": 10,
+        "segmentFaresByStationPair": {
+          "Raipur->Siltara": 10,
+          "Siltara->Tilda": 10,
+          "Tilda->Bhatapara": 10,
+          "Bhatapara->Bilaspur": 10
+        },
+        "directFaresByStationPair": {
+          "Raipur->Bilaspur": 45
+        }
+      },
+      "daysOfOperation": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ]
+    },
+    {
+      "busType": "inter city",
+      "busNo": "RPS-C",
+      "state": "Chhattisgarh",
+      "district": "Raipur",
+      "city": "Raipur",
+      "routeNumber": "003001",
+      "busName": "Raipur City Loop Sample",
+      "origin": "Raipur",
+      "originDistrict": "Raipur",
+      "originCity": "Raipur",
+      "startLocation": "Telibandha",
+      "internalDetails": {
+        "registrationNumber": "CG04RP3003",
+        "owner": {
+          "name": "Sample Owner Three",
+          "mobiles": [
+            "9827003003",
+            "9131003003"
+          ]
+        },
+        "driver": {
+          "name": "Sample Driver Three",
+          "mobiles": [
+            "7999003003",
+            "7899003003"
+          ]
+        },
+        "conductor": {
+          "name": "Sample Conductor Three",
+          "mobiles": [
+            "9300003003",
+            "9090003003"
+          ]
+        }
+      },
+      "route": [
+        { "station": "Railway Station", "time": "08:00" },
+        { "station": "Church Chowk", "time": "11:05" },
+        { "station": "Tarbahar Chowk", "time": "14:05" },
+        { "station": "CMD Chowk", "time": "17:05" },
+        { "station": "Agrasen Chowk", "time": "20:00" },
+        { "station": "Civil Lines", "time": "20:10" },
+        { "station": "GDC Chowk", "time": "20:20" },
+        { "station": "Rajendranagar Chowk", "time": "20:30" },
+        { "station": "Nehru Chowk", "time": "20:40" },
+        { "station": "Mahamaya Chowk", "time": "20:50" },
+        { "station": "Guru Ghasidas University", "time": "21:00" }
+      ],
+      "fareConfig": {
+        "defaultSegmentFare": 10,
+        "segmentFaresByStationPair": {
+          "Telibandha->Raipur": 10,
+          "Raipur->Pachpedi Naka": 10,
+          "Pachpedi Naka->Shankar Nagar": 10,
+          "Shankar Nagar->Telibandha": 10
+        },
+        "directFaresByStationPair": {
+          "Telibandha->Telibandha": 30,
+          "Telibandha->Pachpedi Naka": 20
+        }
+      },
+      "daysOfOperation": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ]
+    },
+    {
+      "busType": "city",
+      "busNo": "RPS-D",
+      "state": "Chhattisgarh",
+      "district": "Raipur",
+      "city": "Raipur",
+      "routeNumber": "004001",
+      "busName": "Pandri Market Loop Sample",
+      "origin": "Raipur",
+      "originDistrict": "Raipur",
+      "originCity": "Raipur",
+      "startLocation": "Pandri",
+      "internalDetails": {
+        "registrationNumber": "CG04RP4004",
+        "owner": {
+          "name": "Sample Owner Four",
+          "mobiles": [
+            "9827004004",
+            "9131004004"
+          ]
+        },
+        "driver": {
+          "name": "Sample Driver Four",
+          "mobiles": [
+            "7999004004",
+            "7899004004"
+          ]
+        },
+        "conductor": {
+          "name": "Sample Conductor Four",
+          "mobiles": [
+            "9300004004",
+            "9090004004"
+          ]
+        }
+      },
+      "route": [
+        { "station": "Village Sendri", "time": "08:00" },
+        { "station": "Guru Ghasidas University", "time": "10:35" },
+        { "station": "Mahamaya Chowk", "time": "13:05" },
+        { "station": "Nehru Chowk", "time": "16:35" },
+        { "station": "Swimming Pool", "time": "20:00" },
+        { "station": "Mangala", "time": "20:10" },
+        { "station": "[continues through city]", "time": "20:20" },
+        { "station": "Chakarbhata", "time": "20:30" },
+        { "station": "Bilaspur Airport", "time": "20:40" }
+      ],
+      "fareConfig": {
+        "defaultSegmentFare": 12,
+        "segmentFaresByStationPair": {
+          "Pandri->Railway Station": 12,
+          "Railway Station->Jaistambh Chowk": 12,
+          "Jaistambh Chowk->Civil Lines": 12,
+          "Civil Lines->Pandri": 12
+        },
+        "directFaresByStationPair": {
+          "Pandri->Pandri": 36,
+          "Pandri->Jaistambh Chowk": 24
+        }
+      },
+      "daysOfOperation": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ]
+    },
+    {
+      "busType": "city",
+      "busNo": "RPS-E",
+      "state": "Chhattisgarh",
+      "district": "Bilaspur",
+      "city": "Bilaspur",
+      "routeNumber": "005001",
+      "busName": "Old Bus Stand Raipur Bilaspur Return Sample",
+      "origin": "Raipur",
+      "originDistrict": "Raipur",
+      "originCity": "Raipur",
+      "startLocation": "Old Bus Stand",
+      "internalDetails": {
+        "registrationNumber": "CG04RP5005",
+        "owner": {
+          "name": "Sample Owner Five",
+          "mobiles": [
+            "9827005005",
+            "9131005005"
+          ]
+        },
+        "driver": {
+          "name": "Sample Driver Five",
+          "mobiles": [
+            "7999005005",
+            "7899005005"
+          ]
+        },
+        "conductor": {
+          "name": "Sample Conductor Five",
+          "mobiles": [
+            "9300005005",
+            "9090005005"
+          ]
+        }
+      },
+      "route": [
+        {
+          "station": "Old Bus Stand Raipur",
+          "time": "08:00",
+          "subStationsToNext": [
+            {
+              "station": "Bhanpuri Chowk",
+              "time": "08:20"
+            }
+          ]
+        },
+        {
+          "station": "Tatibandh",
+          "time": "08:45",
+          "subStationsToNext": [
+            {
+              "station": "Rawabhata",
+              "time": "09:00"
+            }
+          ],
+          "arrivalTime": "08:40",
+          "departureTime": "08:45"
+        },
+        {
+          "station": "Siltara",
+          "time": "09:25",
+          "subStationsToNext": [
+            {
+              "station": "Kharora Road",
+              "time": "09:40"
+            }
+          ],
+          "arrivalTime": "09:20",
+          "departureTime": "09:25"
+        },
+        {
+          "station": "Tilda",
+          "time": "10:05",
+          "subStationsToNext": [
+            {
+              "station": "Neora",
+              "time": "10:20"
+            }
+          ],
+          "arrivalTime": "10:00",
+          "departureTime": "10:05"
+        },
+        {
+          "station": "Simga",
+          "time": "10:45",
+          "subStationsToNext": [
+            {
+              "station": "Lawan Mod",
+              "time": "11:00"
+            }
+          ],
+          "arrivalTime": "10:40",
+          "departureTime": "10:45"
+        },
+        {
+          "station": "Bhatapara",
+          "time": "11:25",
+          "subStationsToNext": [
+            {
+              "station": "Sarkanda Bypass",
+              "time": "11:40"
+            }
+          ],
+          "arrivalTime": "11:20",
+          "departureTime": "11:25"
+        },
+        {
+          "station": "Masturi",
+          "time": "12:05",
+          "subStationsToNext": [
+            {
+              "station": "Koni",
+              "time": "12:45"
+            },
+            {
+              "station": "Bilaspur Outer",
+              "time": "13:20"
+            }
+          ],
+          "arrivalTime": "12:00",
+          "departureTime": "12:05"
+        },
+        {
+          "station": "Bilaspur",
+          "time": "14:05",
+          "subStationsToNext": [
+            {
+              "station": "Bilaspur Outer",
+              "time": "14:25"
+            }
+          ],
+          "arrivalTime": "14:00",
+          "departureTime": "14:05"
+        },
+        {
+          "station": "Masturi",
+          "time": "15:05",
+          "subStationsToNext": [
+            {
+              "station": "Sarkanda Bypass",
+              "time": "15:20"
+            }
+          ],
+          "arrivalTime": "15:00",
+          "departureTime": "15:05"
+        },
+        {
+          "station": "Bhatapara",
+          "time": "15:45",
+          "subStationsToNext": [
+            {
+              "station": "Lawan Mod",
+              "time": "16:00"
+            }
+          ],
+          "arrivalTime": "15:40",
+          "departureTime": "15:45"
+        },
+        {
+          "station": "Simga",
+          "time": "16:25",
+          "subStationsToNext": [
+            {
+              "station": "Neora",
+              "time": "16:40"
+            }
+          ],
+          "arrivalTime": "16:20",
+          "departureTime": "16:25"
+        },
+        {
+          "station": "Tilda",
+          "time": "17:05",
+          "subStationsToNext": [
+            {
+              "station": "Kharora Road",
+              "time": "17:20"
+            }
+          ],
+          "arrivalTime": "17:00",
+          "departureTime": "17:05"
+        },
+        {
+          "station": "Siltara",
+          "time": "17:45",
+          "subStationsToNext": [
+            {
+              "station": "Rawabhata",
+              "time": "18:00"
+            }
+          ],
+          "arrivalTime": "17:40",
+          "departureTime": "17:45"
+        },
+        {
+          "station": "Tatibandh",
+          "time": "18:25",
+          "subStationsToNext": [
+            {
+              "station": "Bhanpuri Chowk",
+              "time": "19:00"
+            }
+          ],
+          "arrivalTime": "18:20",
+          "departureTime": "18:25"
+        },
+        {
+          "station": "Old Bus Stand Raipur",
+          "time": "20:00"
+        }
+      ],
+      "fareConfig": {
+        "defaultSegmentFare": 12,
+        "segmentFaresByStationPair": {
+          "Old Bus Stand Raipur->Tatibandh": 12,
+          "Tatibandh->Siltara": 12,
+          "Siltara->Tilda": 12,
+          "Tilda->Simga": 12,
+          "Simga->Bhatapara": 12,
+          "Bhatapara->Masturi": 12,
+          "Masturi->Bilaspur": 12,
+          "Bilaspur->Masturi": 12,
+          "Masturi->Bhatapara": 12,
+          "Bhatapara->Simga": 12,
+          "Simga->Tilda": 12,
+          "Tilda->Siltara": 12,
+          "Siltara->Tatibandh": 12,
+          "Tatibandh->Old Bus Stand Raipur": 12
+        },
+        "directFaresByStationPair": {
+          "Old Bus Stand Raipur->Bilaspur": 60,
+          "Old Bus Stand Raipur->Tilda": 30,
+          "Bilaspur->Old Bus Stand Raipur": 60
+        }
+      },
+      "daysOfOperation": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ]
+    },
+    {
+      "busType": "inter city",
+      "busNo": "RPS-F",
+      "state": "Chhattisgarh",
+      "district": "Raipur",
+      "city": "Raipur",
+      "routeNumber": "006001",
+      "busName": "Raipur-Naya Raipur Express Sample",
+      "origin": "Raipur",
+      "originDistrict": "Raipur",
+      "originCity": "Raipur",
+      "startLocation": "Raipur Railway Station",
+      "internalDetails": {
+        "registrationNumber": "CG04RP6006",
+        "owner": {
+          "name": "Sample Owner Six",
+          "mobiles": [
+            "9827006006",
+            "9131006006"
+          ]
+        },
+        "driver": {
+          "name": "Sample Driver Six",
+          "mobiles": [
+            "7999006006",
+            "7899006006"
+          ]
+        },
+        "conductor": {
+          "name": "Sample Conductor Six",
+          "mobiles": [
+            "9300006006",
+            "9090006006"
+          ]
+        }
+      },
+      "route": [
+        {
+          "station": "Raipur Railway Station",
+          "time": "07:15",
+          "subStationsToNext": [
+            {
+              "station": "Pandri Bus Stand",
+              "time": "07:24"
+            }
+          ]
+        },
+        {
+          "station": "Shankar Nagar",
+          "time": "07:35",
+          "subStationsToNext": [
+            {
+              "station": "GE Road Square",
+              "time": "07:42"
+            }
+          ],
+          "arrivalTime": "07:30",
+          "departureTime": "07:35"
+        },
+        {
+          "station": "Telibandha",
+          "time": "07:55",
+          "subStationsToNext": [
+            {
+              "station": "VIP Road",
+              "time": "08:05"
+            }
+          ],
+          "arrivalTime": "07:50",
+          "departureTime": "07:55"
+        },
+        {
+          "station": "Nava Raipur Sector 21",
+          "time": "08:20",
+          "subStationsToNext": [
+            {
+              "station": "Uparwara",
+              "time": "08:32"
+            }
+          ],
+          "arrivalTime": "08:15",
+          "departureTime": "08:20"
+        },
+        {
+          "station": "Mantralaya",
+          "time": "08:45"
+        }
+      ],
+      "fareConfig": {
+        "defaultSegmentFare": 15,
+        "segmentFaresByStationPair": {
+          "Raipur Railway Station->Shankar Nagar": 15,
+          "Shankar Nagar->Telibandha": 15,
+          "Telibandha->Nava Raipur Sector 21": 15,
+          "Nava Raipur Sector 21->Mantralaya": 15
+        },
+        "directFaresByStationPair": {
+          "Raipur Railway Station->Mantralaya": 50,
+          "Raipur Railway Station->Nava Raipur Sector 21": 35
+        }
+      },
+      "daysOfOperation": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ]
+    },
+    {
+      "busType": "city",
+      "busNo": "RPS-G",
+      "state": "Chhattisgarh",
+      "district": "Raipur",
+      "city": "Raipur",
+      "routeNumber": "007001",
+      "busName": "Raipur Airport Link Sample 1",
+      "origin": "Raipur",
+      "originDistrict": "Raipur",
+      "originCity": "Raipur",
+      "startLocation": "Pandri Bus Stand",
+      "internalDetails": {
+        "registrationNumber": "CG04RP7007",
+        "owner": {
+          "name": "Sample Owner Seven",
+          "mobiles": [
+            "9827007007",
+            "9131007007"
+          ]
+        },
+        "driver": {
+          "name": "Sample Driver Seven",
+          "mobiles": [
+            "7999007007",
+            "7899007007"
+          ]
+        },
+        "conductor": {
+          "name": "Sample Conductor Seven",
+          "mobiles": [
+            "9300007007",
+            "9090007007"
+          ]
+        }
+      },
+      "route": [
+        {
+          "station": "Pandri Bus Stand",
+          "time": "06:50",
+          "subStationsToNext": [
+            {
+              "station": "Shankar Nagar",
+              "time": "06:58"
+            }
+          ]
+        },
+        {
+          "station": "Telibandha",
+          "time": "07:10",
+          "subStationsToNext": [
+            {
+              "station": "Fundhar Chowk",
+              "time": "07:17"
+            }
+          ],
+          "arrivalTime": "07:05",
+          "departureTime": "07:10"
+        },
+        {
+          "station": "VIP Road",
+          "time": "07:25",
+          "subStationsToNext": [
+            {
+              "station": "Mana Camp",
+              "time": "07:35"
+            }
+          ],
+          "arrivalTime": "07:20",
+          "departureTime": "07:25"
+        },
+        {
+          "station": "Raipur Airport",
+          "time": "07:45"
+        }
+      ],
+      "fareConfig": {
+        "defaultSegmentFare": 15,
+        "segmentFaresByStationPair": {
+          "Pandri Bus Stand->Telibandha": 15,
+          "Telibandha->VIP Road": 15,
+          "VIP Road->Raipur Airport": 15
+        },
+        "directFaresByStationPair": {
+          "Pandri Bus Stand->Raipur Airport": 45
+        }
+      },
+      "daysOfOperation": [
+        "sat",
+        "sun"
+      ]
+    },
+    {
+      "busType": "city",
+      "busNo": "RPS-H",
+      "state": "Chhattisgarh",
+      "district": "Raipur",
+      "city": "Raipur",
+      "routeNumber": "007002",
+      "busName": "Raipur Airport Link Sample 2",
+      "origin": "Raipur",
+      "originDistrict": "Raipur",
+      "originCity": "Raipur",
+      "startLocation": "Raipur Railway Station",
+      "internalDetails": {
+        "registrationNumber": "CG04RP8008",
+        "owner": {
+          "name": "Sample Owner Eight",
+          "mobiles": [
+            "9827008008",
+            "9131008008"
+          ]
+        },
+        "driver": {
+          "name": "Sample Driver Eight",
+          "mobiles": [
+            "7999008008",
+            "7899008008"
+          ]
+        },
+        "conductor": {
+          "name": "Sample Conductor Eight",
+          "mobiles": [
+            "9300008008",
+            "9090008008"
+          ]
+        }
+      },
+      "route": [
+        {
+          "station": "Raipur Railway Station",
+          "time": "08:10",
+          "subStationsToNext": [
+            {
+              "station": "Pandri Bus Stand",
+              "time": "08:18"
+            }
+          ]
+        },
+        {
+          "station": "Shankar Nagar",
+          "time": "08:30",
+          "subStationsToNext": [
+            {
+              "station": "Telibandha",
+              "time": "08:40"
+            }
+          ],
+          "arrivalTime": "08:25",
+          "departureTime": "08:30"
+        },
+        {
+          "station": "VIP Road",
+          "time": "08:50",
+          "subStationsToNext": [
+            {
+              "station": "Mana Camp",
+              "time": "09:00"
+            }
+          ],
+          "arrivalTime": "08:45",
+          "departureTime": "08:50"
+        },
+        {
+          "station": "Raipur Airport",
+          "time": "09:10"
+        }
+      ],
+      "fareConfig": {
+        "defaultSegmentFare": 15,
+        "segmentFaresByStationPair": {
+          "Raipur Railway Station->Shankar Nagar": 15,
+          "Shankar Nagar->VIP Road": 15,
+          "VIP Road->Raipur Airport": 15
+        },
+        "directFaresByStationPair": {
+          "Raipur Railway Station->Raipur Airport": 50
+        }
+      },
+      "daysOfOperation": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ]
+    },
+    {
+      "busType": "city",
+      "busNo": "RPS-I",
+      "state": "Chhattisgarh",
+      "district": "Raipur",
+      "city": "Abhanpur",
+      "routeNumber": "008001",
+      "busName": "Raipur-Abhanpur-Navapara Sample",
+      "origin": "Raipur",
+      "originDistrict": "Raipur",
+      "originCity": "Raipur",
+      "startLocation": "Raipur",
+      "internalDetails": {
+        "registrationNumber": "CG04RP9009",
+        "owner": {
+          "name": "Sample Owner Nine",
+          "mobiles": [
+            "9827009009",
+            "9131009009"
+          ]
+        },
+        "driver": {
+          "name": "Sample Driver Nine",
+          "mobiles": [
+            "7999009009",
+            "7899009009"
+          ]
+        },
+        "conductor": {
+          "name": "Sample Conductor Nine",
+          "mobiles": [
+            "9300009009",
+            "9090009009"
+          ]
+        }
+      },
+      "route": [
+        {
+          "station": "Raipur",
+          "time": "06:40"
+        },
+        {
+          "station": "Mandir Hasaud",
+          "time": "07:05",
+          "arrivalTime": "07:00",
+          "departureTime": "07:05"
+        },
+        {
+          "station": "Arang",
+          "time": "07:35",
+          "arrivalTime": "07:30",
+          "departureTime": "07:35"
+        },
+        {
+          "station": "Abhanpur",
+          "time": "08:00",
+          "arrivalTime": "07:55",
+          "departureTime": "08:00"
+        },
+        {
+          "station": "Gobra Navapara",
+          "time": "08:25"
+        }
+      ],
+      "fareConfig": {
+        "defaultSegmentFare": 12,
+        "segmentFaresByStationPair": {
+          "Raipur->Mandir Hasaud": 12,
+          "Mandir Hasaud->Arang": 12,
+          "Arang->Abhanpur": 12,
+          "Abhanpur->Gobra Navapara": 12
+        },
+        "directFaresByStationPair": {
+          "Raipur->Gobra Navapara": 40
+        }
+      },
+      "daysOfOperation": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ]
+    },
+    {
+      "busType": "inter city",
+      "busNo": "RPS-J",
+      "state": "Chhattisgarh",
+      "district": "Bilaspur",
+      "city": "Takhatpur",
+      "routeNumber": "009001",
+      "busName": "Bilaspur-Kota-Takhatpur Sample",
+      "origin": "Bilaspur",
+      "originDistrict": "Bilaspur",
+      "originCity": "Bilaspur",
+      "startLocation": "Bilaspur",
+      "internalDetails": {
+        "registrationNumber": "CG10BL9010",
+        "owner": {
+          "name": "Sample Owner Ten",
+          "mobiles": [
+            "9827009010",
+            "9131009010"
+          ]
+        },
+        "driver": {
+          "name": "Sample Driver Ten",
+          "mobiles": [
+            "7999009010",
+            "7899009010"
+          ]
+        },
+        "conductor": {
+          "name": "Sample Conductor Ten",
+          "mobiles": [
+            "9300009010",
+            "9090009010"
+          ]
+        }
+      },
+      "route": [
+        {
+          "station": "Bilaspur",
+          "time": "07:10"
+        },
+        {
+          "station": "Seepat",
+          "time": "07:35",
+          "arrivalTime": "07:30",
+          "departureTime": "07:35"
+        },
+        {
+          "station": "Kota",
+          "time": "08:05",
+          "arrivalTime": "08:00",
+          "departureTime": "08:05"
+        },
+        {
+          "station": "Belgahna",
+          "time": "08:35",
+          "arrivalTime": "08:30",
+          "departureTime": "08:35"
+        },
+        {
+          "station": "Takhatpur",
+          "time": "09:05",
+          "arrivalTime": "09:00",
+          "departureTime": "09:05"
+        },
+        {
+          "station": "Ratanpur",
+          "time": "09:30"
+        }
+      ],
+      "fareConfig": {
+        "defaultSegmentFare": 12,
+        "segmentFaresByStationPair": {
+          "Bilaspur->Seepat": 12,
+          "Seepat->Kota": 12,
+          "Kota->Belgahna": 12,
+          "Belgahna->Takhatpur": 12,
+          "Takhatpur->Ratanpur": 12
+        },
+        "directFaresByStationPair": {
+          "Bilaspur->Ratanpur": 45
+        }
+      },
+      "daysOfOperation": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ]
+    },
+    {
+      "busType": "inter city",
+      "busNo": "RPS-K",
+      "state": "Chhattisgarh",
+      "district": "Raigarh",
+      "city": "Raigarh",
+      "routeNumber": "010001",
+      "busName": "Raigarh-Kharsia-Tamnar Sample",
+      "origin": "Raigarh",
+      "originDistrict": "Raigarh",
+      "originCity": "Raigarh",
+      "startLocation": "Raigarh",
+      "internalDetails": {
+        "registrationNumber": "CG13RG9011",
+        "owner": {
+          "name": "Sample Owner Eleven",
+          "mobiles": [
+            "9827009011",
+            "9131009011"
+          ]
+        },
+        "driver": {
+          "name": "Sample Driver Eleven",
+          "mobiles": [
+            "7999009011",
+            "7899009011"
+          ]
+        },
+        "conductor": {
+          "name": "Sample Conductor Eleven",
+          "mobiles": [
+            "9300009011",
+            "9090009011"
+          ]
+        }
+      },
+      "route": [
+        {
+          "station": "Raigarh",
+          "time": "06:50"
+        },
+        {
+          "station": "Pusaur",
+          "time": "07:15",
+          "arrivalTime": "07:10",
+          "departureTime": "07:15"
+        },
+        {
+          "station": "Kharsia",
+          "time": "07:45",
+          "arrivalTime": "07:40",
+          "departureTime": "07:45"
+        },
+        {
+          "station": "Gharghoda",
+          "time": "08:20",
+          "arrivalTime": "08:15",
+          "departureTime": "08:20"
+        },
+        {
+          "station": "Tamnar",
+          "time": "08:55",
+          "arrivalTime": "08:50",
+          "departureTime": "08:55"
+        },
+        {
+          "station": "Dharamjaigarh",
+          "time": "09:30",
+          "arrivalTime": "09:25",
+          "departureTime": "09:30"
+        },
+        {
+          "station": "Lailunga",
+          "time": "10:05"
+        }
+      ],
+      "fareConfig": {
+        "defaultSegmentFare": 14,
+        "segmentFaresByStationPair": {
+          "Raigarh->Pusaur": 14,
+          "Pusaur->Kharsia": 14,
+          "Kharsia->Gharghoda": 14,
+          "Gharghoda->Tamnar": 14,
+          "Tamnar->Dharamjaigarh": 14,
+          "Dharamjaigarh->Lailunga": 14
+        },
+        "directFaresByStationPair": {
+          "Raigarh->Lailunga": 70
+        }
+      },
+      "daysOfOperation": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ]
+    },
+    {
+      "busType": "inter city",
+      "busNo": "RPS-L",
+      "state": "Chhattisgarh",
+      "district": "Sakti",
+      "city": "Shakti",
+      "routeNumber": "011001",
+      "busName": "Sakti-Dabhra-Barahdwar Sample",
+      "origin": "Sakti",
+      "originDistrict": "Sakti",
+      "originCity": "Shakti",
+      "startLocation": "Sakti",
+      "internalDetails": {
+        "registrationNumber": "CG22SK9012",
+        "owner": {
+          "name": "Sample Owner Twelve",
+          "mobiles": [
+            "9827009012",
+            "9131009012"
+          ]
+        },
+        "driver": {
+          "name": "Sample Driver Twelve",
+          "mobiles": [
+            "7999009012",
+            "7899009012"
+          ]
+        },
+        "conductor": {
+          "name": "Sample Conductor Twelve",
+          "mobiles": [
+            "9300009012",
+            "9090009012"
+          ]
+        }
+      },
+      "route": [
+        {
+          "station": "Sakti",
+          "time": "07:00"
+        },
+        {
+          "station": "Shakti",
+          "time": "07:10",
+          "arrivalTime": "07:08",
+          "departureTime": "07:10"
+        },
+        {
+          "station": "Malkharoda",
+          "time": "07:40",
+          "arrivalTime": "07:35",
+          "departureTime": "07:40"
+        },
+        {
+          "station": "Jaijaipur",
+          "time": "08:05",
+          "arrivalTime": "08:00",
+          "departureTime": "08:05"
+        },
+        {
+          "station": "Dabhra",
+          "time": "08:35",
+          "arrivalTime": "08:30",
+          "departureTime": "08:35"
+        },
+        {
+          "station": "Barahdwar",
+          "time": "09:00"
+        }
+      ],
+      "fareConfig": {
+        "defaultSegmentFare": 12,
+        "segmentFaresByStationPair": {
+          "Sakti->Shakti": 12,
+          "Shakti->Malkharoda": 12,
+          "Malkharoda->Jaijaipur": 12,
+          "Jaijaipur->Dabhra": 12,
+          "Dabhra->Barahdwar": 12
+        },
+        "directFaresByStationPair": {
+          "Sakti->Barahdwar": 45
+        }
+      },
+      "daysOfOperation": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ]
+    },
+    {
+      "busType": "inter city",
+      "busNo": "RPS-M",
+      "state": "Chhattisgarh",
+      "district": "Sarangarh-Bilaigarh",
+      "city": "Sarangarh",
+      "routeNumber": "012001",
+      "busName": "Sarangarh-Bilaigarh Sample",
+      "origin": "Sarangarh",
+      "originDistrict": "Sarangarh-Bilaigarh",
+      "originCity": "Sarangarh",
+      "startLocation": "Sarangarh",
+      "internalDetails": {
+        "registrationNumber": "CG22SB9013",
+        "owner": {
+          "name": "Sample Owner Thirteen",
+          "mobiles": [
+            "9827009013",
+            "9131009013"
+          ]
+        },
+        "driver": {
+          "name": "Sample Driver Thirteen",
+          "mobiles": [
+            "7999009013",
+            "7899009013"
+          ]
+        },
+        "conductor": {
+          "name": "Sample Conductor Thirteen",
+          "mobiles": [
+            "9300009013",
+            "9090009013"
+          ]
+        }
+      },
+      "route": [
+        {
+          "busType": "inter city",
+          "station": "Sarangarh",
+          "time": "06:55"
+        },
+        {
+          "station": "Sarsiwa",
+          "time": "07:25",
+          "arrivalTime": "07:20",
+          "departureTime": "07:25"
+        },
+        {
+          "station": "Bilaigarh",
+          "time": "07:55",
+          "arrivalTime": "07:50",
+          "departureTime": "07:55"
+        },
+        {
+          "station": "Barmkela",
+          "time": "08:25",
+          "arrivalTime": "08:20",
+          "departureTime": "08:25"
+        },
+        {
+          "station": "Sarangarh",
+          "time": "08:55"
+        }
+      ],
+      "fareConfig": {
+        "defaultSegmentFare": 12,
+        "segmentFaresByStationPair": {
+          "Sarangarh->Sarsiwa": 12,
+          "Sarsiwa->Bilaigarh": 12,
+          "Bilaigarh->Barmkela": 12,
+          "Barmkela->Sarangarh": 12
+        },
+        "directFaresByStationPair": {
+          "Sarangarh->Bilaigarh": 24
+        }
+      },
+      "daysOfOperation": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ]
+    }
+  ]
+}
