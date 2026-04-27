@@ -1,3 +1,39 @@
+@media (max-width: 600px) {
+	.grid {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		width: 100%;
+	}
+	.grid > div {
+		width: 100%;
+		margin: 0;
+		padding: 0;
+	}
+	.station-input-wrapper {
+		width: 100%;
+		margin: 0;
+		padding: 0;
+	}
+	.station-input-wrapper input {
+		width: 100%;
+		box-sizing: border-box;
+		margin: 0;
+		padding-left: 0;
+	}
+	.swap-col {
+		display: flex;
+		justify-content: center;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+	}
+	.swap-btn {
+		width: 44px;
+		min-width: 44px;
+		max-width: 44px;
+	}
+}
 :root {
 			--bg-1: #f4f7ff;
 			--bg-2: #e6fff5;
@@ -2697,6 +2733,7 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
+        align-items: stretch;
     }
     
     .swap-col {
@@ -2773,6 +2810,7 @@
         gap: 10px;
         width: 100%;
         box-sizing: border-box;
+        align-items: stretch;
     }
     
     /* Fix swap button */
@@ -2868,6 +2906,7 @@ input, .station-input-wrapper {
         gap: 10px;
         width: 100%;
         box-sizing: border-box;
+        align-items: stretch;
     }
     
     /* Fix input wrapper */
@@ -2940,5 +2979,59 @@ input, .station-input-wrapper {
     /* Fix all elements to use border-box */
     * {
         box-sizing: border-box;
+    }
+}
+/* ===== FINAL MOBILE KEYBOARD + SUGGESTION FIX ===== */
+@media (max-width: 700px) {
+    /* Remove sticky - it causes input to hide behind keyboard */
+    .search-panel {
+        position: relative !important;
+        top: auto !important;
+    }
+
+    /* Wrapper must be relative for suggestions to position correctly */
+    .station-input-wrapper {
+        position: relative !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Suggestions appear BELOW input, inside scroll not fixed */
+    .mobile-suggestions {
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        border: 1px solid #d4def2 !important;
+        border-top: none !important;
+        border-radius: 0 0 12px 12px !important;
+        max-height: 180px !important;
+        overflow-y: auto !important;
+        z-index: 9999 !important;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.15) !important;
+        box-sizing: border-box !important;
+        /* Do NOT use fixed position - that overlaps keyboard */
+    }
+
+    /* Touch-friendly suggestion items */
+    .mobile-suggestion-item {
+        padding: 13px 16px !important;
+        font-size: 15px !important;
+        cursor: pointer !important;
+        border-bottom: 1px solid #eef2f7 !important;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-suggestion-item:active {
+        background: #e8f0ff !important;
+    }
+
+    /* Inputs - font-size 16px prevents iOS auto-zoom */
+    #startStation, #endStation {
+        font-size: 16px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
     }
 }

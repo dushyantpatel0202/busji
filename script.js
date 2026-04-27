@@ -3131,6 +3131,7 @@ let busData = [];
     function handleSuggestionClick(event, input, suggestionsBox) {
         const item = event.target.closest('.mobile-suggestion-item');
         if (item) {
+            event.preventDefault(); // prevent blur from firing and hiding suggestions
             const value = item.getAttribute('data-value') || item.textContent;
             input.value = value;
             hideSuggestions(suggestionsBox);
@@ -3143,6 +3144,10 @@ let busData = [];
     }
     
     function handleFocus(input, suggestionsBox) {
+        // Scroll input into view so it stays visible above keyboard on mobile
+        setTimeout(() => {
+            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 300);
         if (input.value.length >= 1) {
             updateSuggestions(input, suggestionsBox, input.value);
         }
@@ -3159,13 +3164,15 @@ let busData = [];
     // Start station events
     startStationEl.addEventListener('input', (e) => handleInput(e, startStationEl, startSuggestions));
     startStationEl.addEventListener('focus', () => handleFocus(startStationEl, startSuggestions));
-    startSuggestions.addEventListener('click', (e) => handleSuggestionClick(e, startStationEl, startSuggestions));
+    startSuggestions.addEventListener('mousedown', (e) => handleSuggestionClick(e, startStationEl, startSuggestions));
+    startSuggestions.addEventListener('touchstart', (e) => handleSuggestionClick(e, startStationEl, startSuggestions));
     startStationEl.addEventListener('blur', () => handleBlur(startStationEl, startSuggestions));
     
     // End station events
     endStationEl.addEventListener('input', (e) => handleInput(e, endStationEl, endSuggestions));
     endStationEl.addEventListener('focus', () => handleFocus(endStationEl, endSuggestions));
-    endSuggestions.addEventListener('click', (e) => handleSuggestionClick(e, endStationEl, endSuggestions));
+    endSuggestions.addEventListener('mousedown', (e) => handleSuggestionClick(e, endStationEl, endSuggestions));
+    endSuggestions.addEventListener('touchstart', (e) => handleSuggestionClick(e, endStationEl, endSuggestions));
     endStationEl.addEventListener('blur', () => handleBlur(endStationEl, endSuggestions));
     
     // Close suggestions when clicking outside
