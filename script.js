@@ -2,9 +2,34 @@
 let allRoutes = [];
 
 async function loadRoutes() {
-	const response = await fetch("rout.json");
-	if (!response.ok) throw new Error("Failed to load rout.json");
-	allRoutes = await response.json();
+    const response = await fetch("rout.json");
+    if (!response.ok) throw new Error("Failed to load rout.json");
+    const data = await response.json();
+    
+    // Extract all stations from rout.json stoppages
+    const routeStations = new Set();
+    if (data.categories) {
+        data.categories.forEach(category => {
+            if (category.routes) {
+                category.routes.forEach(route => {
+                    if (route.stoppages && Array.isArray(route.stoppages)) {
+                        route.stoppages.forEach(stop => {
+                            routeStations.add(stop);
+                        });
+                    }
+                });
+            }
+        });
+    }
+    
+    allRoutes = data;
+    
+    // Merge rout.json stations with existing allStations
+    const existingStations = new Set(allStations);
+    routeStations.forEach(station => existingStations.add(station));
+    allStations = Array.from(existingStations).sort();
+    
+    console.log("Total stations (from data.json + rout.json):", allStations.length);
 }
 
 function getUniqueStationSet(stations) {
@@ -697,7 +722,7 @@ let busData = [];
 				themeDark: "Dark",
 				switchToLightMode: "Switch to light mode",
 				switchToDarkMode: "Switch to dark mode",
-				metaAvailable: "10 buses available from Raipur, Chhattisgarh.",
+				metaAvailable: "10 buses available from ,Bilaspur, Chhattisgarh.",
 				warning: "⚠️ This bus tracking is a simulated feature based on schedule timings. It may not reflect the bus's real-time location. <strong>Real-time tracking will be available soon.</strong>",
 				back: "← Back",
 				dismiss: "Dismiss",
@@ -780,7 +805,7 @@ let busData = [];
 				themeDark: "डार्क",
 				switchToLightMode: "लाइट मोड पर जाएं",
 				switchToDarkMode: "डार्क मोड पर जाएं",
-				metaAvailable: "रायपुर, छत्तीसगढ़ से 10 बसें उपलब्ध हैं।",
+				metaAvailable: "बिलासपुर, छत्तीसगढ़ से 10 बसें उपलब्ध हैं।",
 				warning: "⚠️ यह बस ट्रैकिंग फीचर अभी शेड्यूल समय के आधार पर सिमुलेट किया गया है। यह बस की वास्तविक समय लोकेशन नहीं दिखा सकता। <strong>रियल-टाइम ट्रैकिंग जल्द उपलब्ध होगी।</strong>",
 				back: "← वापस",
 				dismiss: "बंद करें",
@@ -991,8 +1016,12 @@ let busData = [];
 		}
 
 		function normalizeStationInput(value) {
-			return value.trim().toLowerCase();
-		}
+    return String(value || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^\w\s]/g, "") // Remove punctuation
+        .replace(/\s+/g, " ");    // Normalize spaces
+}
 
 		async function loadBusData() {
 			const response = await fetch("data.json");
@@ -1992,10 +2021,10 @@ let busData = [];
 			const preserveSelection = options.preserveSelection || false;
 			const preservedStartStation = preserveSelection
 				? resolveStationName(startStationEl.value)
-				: "Raipur";
+				: "Railway Station";
 			const preservedEndStation = preserveSelection
 				? resolveStationName(endStationEl.value)
-				: "Durg";
+				: "Old Bus Stand";
 
 			startStationListEl.innerHTML = "";
 			endStationListEl.innerHTML = "";
@@ -2023,105 +2052,134 @@ let busData = [];
 				endStationListEl.appendChild(endOpt);
 			});
 
-			startStationEl.value = displayStationName(preservedStartStation || "Raipur");
-			endStationEl.value = displayStationName(preservedEndStation || "Durg");
+			startStationEl.value = displayStationName(preservedStartStation || "Railway Station");
+			endStationEl.value = displayStationName(preservedEndStation || "Old Bus Stand");
 		}
 
 		function resolveStationName(inputValue) {
-			const normalizedInput = normalizeStationInput(inputValue);
-			if (!normalizedInput) {
-				return "";
-			}
-			// 1. Try to match a main station (canonical or translated name)
-			const mainMatch = allStations.find((station) => {
-				const canonicalName = normalizeStationInput(station);
-				const translatedName = normalizeStationInput(stationTranslations[station] || "");
-				return canonicalName === normalizedInput || translatedName === normalizedInput;
-			});
-			if (mainMatch) return mainMatch;
-			// 2. Try to match a sub-station → resolve to its parent main station
-			const parentStation = subStationToParentMap[normalizedInput];
-			if (parentStation) return parentStation;
-
-			// 3. Fallback: city-level query
-			return cityNameLookup[normalizedInput] || "";
-		}
+    const normalizedInput = normalizeStationInput(inputValue);
+    if (!normalizedInput) return "";
+    
+    // Try to match from allStations
+    const stationMatch = allStations.find((station) => {
+        const canonicalName = normalizeStationInput(station);
+        return canonicalName === normalizedInput || canonicalName.includes(normalizedInput) || normalizedInput.includes(canonicalName);
+    });
+    if (stationMatch) return stationMatch;
+    
+    // Try sub-station to parent
+    const parentStation = subStationToParentMap[normalizedInput];
+    if (parentStation) return parentStation;
+    
+    // Try city lookup
+    return cityNameLookup[normalizedInput] || "";
+}
 
 		function resolveSearchTarget(inputValue) {
-			const normalizedInput = normalizeStationInput(inputValue);
-			if (!normalizedInput) {
-				return null;
-			}
+    const normalizedInput = normalizeStationInput(inputValue);
+    if (!normalizedInput) return null;
 
-			const stationMatch = allStations.find((station) => {
-				const canonicalName = normalizeStationInput(station);
-				const translatedName = normalizeStationInput(stationTranslations[station] || "");
-				return canonicalName === normalizedInput || translatedName === normalizedInput;
-			});
-			if (stationMatch) {
-				return {
-					type: "station",
-					value: stationMatch,
-					display: stationMatch,
-					resolvedFromSubStation: false
-				};
-			}
+    // First try to match from allStations (which now includes both data.json and rout.json)
+    let stationMatch = allStations.find((station) => {
+        const canonicalName = normalizeStationInput(station);
+        return canonicalName === normalizedInput || canonicalName.includes(normalizedInput) || normalizedInput.includes(canonicalName);
+    });
+    
+    if (stationMatch) {
+        return {
+            type: "station",
+            value: stationMatch,
+            display: stationMatch,
+            resolvedFromSubStation: false
+        };
+    }
 
-			const parentStation = subStationToParentMap[normalizedInput];
-			if (parentStation) {
-				return {
-					type: "station",
-					value: parentStation,
-					display: parentStation,
-					resolvedFromSubStation: true
-				};
-			}
+    // Try sub-station to parent
+    const parentStation = subStationToParentMap[normalizedInput];
+    if (parentStation) {
+        return {
+            type: "station",
+            value: parentStation,
+            display: parentStation,
+            resolvedFromSubStation: true
+        };
+    }
 
-			const cityMatch = cityNameLookup[normalizedInput];
-			if (cityMatch) {
-				return {
-					type: "city",
-					value: cityMatch,
-					display: cityMatch,
-					resolvedFromSubStation: false
-				};
-			}
+    // Try city lookup
+    const cityMatch = cityNameLookup[normalizedInput];
+    if (cityMatch) {
+        return {
+            type: "city",
+            value: cityMatch,
+            display: cityMatch,
+            resolvedFromSubStation: false
+        };
+    }
 
-			return null;
-		}
-
+    return null;
+}
 		function findBuses(startTarget, endTarget) {
-			return busData
-				.map((bus) => {
-					const segment = getBestRouteSegment(bus, startTarget, endTarget);
-
-					if (!segment) {
-						return null;
-					}
-
-					const { startIndex, endIndex } = segment;
-
-					const departure = getStopTimingInfo(bus.route[startIndex]).departureTime;
-					const arrival = getStopTimingInfo(bus.route[endIndex]).arrivalTime;
-					const viaStops = bus.route.slice(startIndex + 1, endIndex).map((s) => s.station);
-					const segmentRoute = bus.route.slice(startIndex, endIndex + 1);
-					const fare = calculateFareForRouteSlice(bus, startIndex, endIndex);
-
-					return {
-						...bus,
-						departure,
-						arrival,
-						matchedStartStation: bus.route[startIndex].station,
-						matchedEndStation: bus.route[endIndex].station,
-						viaStops,
-						segmentRoute,
-						stationHops: fare.segmentCount,
-						price: fare.totalFare
-					};
-				})
-				.filter(Boolean);
-		}
-
+    if (!startTarget || !endTarget) return [];
+    
+    const startStationName = startTarget.value || startTarget;
+    const endStationName = endTarget.value || endTarget;
+    
+    const results = [];
+    
+    for (const bus of busData) {
+        if (!bus.route || !bus.route.length) continue;
+        
+        let startIndex = -1;
+        let endIndex = -1;
+        
+        const normalizedStart = normalizeStationInput(startStationName);
+        const normalizedEnd = normalizeStationInput(endStationName);
+        
+        for (let i = 0; i < bus.route.length; i++) {
+            const station = bus.route[i].station;
+            const normalizedStation = normalizeStationInput(station);
+            
+            // Check for start station match
+            if (startIndex === -1 && (
+                normalizedStation === normalizedStart ||
+                normalizedStation.includes(normalizedStart) ||
+                normalizedStart.includes(normalizedStation)
+            )) {
+                startIndex = i;
+                console.log(`Found start: "${station}" at index ${i} in bus ${bus.busName}`);
+            }
+            
+            // Check for end station match
+            if (normalizedStation === normalizedEnd ||
+                normalizedStation.includes(normalizedEnd) ||
+                normalizedEnd.includes(normalizedStation)) {
+                endIndex = i;
+                console.log(`Found end: "${station}" at index ${i} in bus ${bus.busName}`);
+            }
+        }
+        
+        if (startIndex !== -1 && endIndex !== -1 && endIndex > startIndex) {
+            const departure = getStopTimingInfo(bus.route[startIndex]).departureTime;
+            const arrival = getStopTimingInfo(bus.route[endIndex]).arrivalTime;
+            const fare = calculateFareForRouteSlice(bus, startIndex, endIndex);
+            
+            results.push({
+                ...bus,
+                departure,
+                arrival,
+                matchedStartStation: bus.route[startIndex].station,
+                matchedEndStation: bus.route[endIndex].station,
+                viaStops: bus.route.slice(startIndex + 1, endIndex).map((s) => s.station),
+                segmentRoute: bus.route.slice(startIndex, endIndex + 1),
+                stationHops: fare.segmentCount,
+                price: fare.totalFare
+            });
+        }
+    }
+    
+    console.log(`Found ${results.length} buses from ${startStationName} to ${endStationName}`);
+    return results;
+}
 		function inferCityFromStation(stationName, role = "start") {
 			const normalizedStation = normalizeStationInput(stationName);
 			if (!normalizedStation) {
@@ -2989,171 +3047,136 @@ let busData = [];
 		currentTheme = getInitialTheme();
 		applyTheme();
 		initializeApp();
-		// === Mobile Search Overlay Logic ===
+		
+
+// === NEW Mobile Search - Input stays at top, keyboard visible ===
 (function() {
-  const searchOverlay = document.getElementById('searchOverlay');
-  const mobileInput = document.getElementById('mobileStationInput');
-  const mobileSuggestionBox = document.getElementById('mobileSuggestionBox');
-  const startStationEl = document.getElementById('startStation');
-  const endStationEl = document.getElementById('endStation');
-
-  // Helper: Show overlay
-  function showOverlay(initialValue = '') {
-    searchOverlay.style.display = 'flex';
-    mobileInput.value = initialValue;
-    setTimeout(() => {
-      mobileInput.focus();
-      mobileInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 100);
-    updateSuggestions(initialValue);
-  }
-
-  // Helper: Hide overlay
-  function hideOverlay() {
-    searchOverlay.style.display = 'none';
-    mobileInput.value = '';
-    mobileSuggestionBox.innerHTML = '';
-  }
-
-  // Helper: Update suggestions
-  function updateSuggestions(query) {
-    let suggestions = window.allStations || [];
-    if (query) {
-      suggestions = suggestions.filter(s => s.toLowerCase().includes(query.toLowerCase()));
+    const startStationEl = document.getElementById('startStation');
+    const endStationEl = document.getElementById('endStation');
+    
+    if (!startStationEl || !endStationEl) return;
+    
+    // Wrap inputs for positioning
+    function wrapInput(input) {
+        if (input.parentElement && !input.parentElement.classList.contains('station-input-wrapper')) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'station-input-wrapper';
+            input.parentNode.insertBefore(wrapper, input);
+            wrapper.appendChild(input);
+            return wrapper;
+        }
+        return input.parentElement;
     }
-    mobileSuggestionBox.innerHTML = suggestions.map(station => `<div class="suggestion-item">${station}</div>`).join('');
-  }
-
-  // Suggestion click
-  mobileSuggestionBox.addEventListener('click', function(e) {
-    if (e.target.classList.contains('suggestion-item')) {
-      const value = e.target.textContent;
-      // Fill the focused input in main UI
-      if (startStationEl === document.activeElement) {
-        startStationEl.value = value;
-      } else if (endStationEl === document.activeElement) {
-        endStationEl.value = value;
-      }
-      hideOverlay();
+    
+    wrapInput(startStationEl);
+    wrapInput(endStationEl);
+    
+    // Create suggestions containers
+    function createSuggestions(inputElement, containerId) {
+        let container = document.getElementById(containerId);
+        if (!container) {
+            container = document.createElement('div');
+            container.id = containerId;
+            container.className = 'mobile-suggestions';
+            container.style.display = 'none';
+            inputElement.parentElement.appendChild(container);
+        }
+        return container;
     }
-  });
-
-  // Input events
-  mobileInput.addEventListener('input', function(e) {
-    updateSuggestions(e.target.value);
-  });
-
-  // Hide overlay on blur (with delay for click)
-  mobileInput.addEventListener('blur', function() {
-    setTimeout(hideOverlay, 200);
-  });
-
-  // Show overlay on main input focus (mobile only)
-  function isMobile() {
-    return window.innerWidth < 700;
-  }
-  [startStationEl, endStationEl].forEach(input => {
-    input.addEventListener('focus', function(e) {
-      if (isMobile()) {
-        showOverlay(input.value);
-      }
+    
+    const startSuggestions = createSuggestions(startStationEl, 'startMobileSuggestions');
+    const endSuggestions = createSuggestions(endStationEl, 'endMobileSuggestions');
+    
+    function hideSuggestions(suggestionsBox) {
+        if (suggestionsBox) {
+            suggestionsBox.style.display = 'none';
+            suggestionsBox.innerHTML = '';
+        }
+    }
+    
+    function showSuggestions(suggestionsBox) {
+        if (suggestionsBox && suggestionsBox.innerHTML.trim() !== '') {
+            suggestionsBox.style.display = 'block';
+        }
+    }
+    
+    function updateSuggestions(input, suggestionsBox, query) {
+        if (!query || query.length < 1) {
+            hideSuggestions(suggestionsBox);
+            return;
+        }
+        
+        const lowerQuery = query.toLowerCase();
+        let matches = allStations.filter(station => 
+            station.toLowerCase().includes(lowerQuery)
+        );
+        
+        matches = matches.slice(0, 6);
+        
+        if (matches.length === 0) {
+            hideSuggestions(suggestionsBox);
+            return;
+        }
+        
+        suggestionsBox.innerHTML = matches.map(station => 
+            `<div class="mobile-suggestion-item" data-value="${station.replace(/"/g, '&quot;')}">${station}</div>`
+        ).join('');
+        showSuggestions(suggestionsBox);
+    }
+    
+    function handleInput(event, input, suggestionsBox) {
+        updateSuggestions(input, suggestionsBox, event.target.value);
+    }
+    
+    function handleSuggestionClick(event, input, suggestionsBox) {
+        const item = event.target.closest('.mobile-suggestion-item');
+        if (item) {
+            const value = item.getAttribute('data-value') || item.textContent;
+            input.value = value;
+            hideSuggestions(suggestionsBox);
+            input.focus();
+            
+            if (typeof onSearch === 'function') {
+                onSearch();
+            }
+        }
+    }
+    
+    function handleFocus(input, suggestionsBox) {
+        if (input.value.length >= 1) {
+            updateSuggestions(input, suggestionsBox, input.value);
+        }
+    }
+    
+    function handleBlur(input, suggestionsBox) {
+        setTimeout(() => {
+            if (!suggestionsBox.contains(document.activeElement)) {
+                hideSuggestions(suggestionsBox);
+            }
+        }, 200);
+    }
+    
+    // Start station events
+    startStationEl.addEventListener('input', (e) => handleInput(e, startStationEl, startSuggestions));
+    startStationEl.addEventListener('focus', () => handleFocus(startStationEl, startSuggestions));
+    startSuggestions.addEventListener('click', (e) => handleSuggestionClick(e, startStationEl, startSuggestions));
+    startStationEl.addEventListener('blur', () => handleBlur(startStationEl, startSuggestions));
+    
+    // End station events
+    endStationEl.addEventListener('input', (e) => handleInput(e, endStationEl, endSuggestions));
+    endStationEl.addEventListener('focus', () => handleFocus(endStationEl, endSuggestions));
+    endSuggestions.addEventListener('click', (e) => handleSuggestionClick(e, endStationEl, endSuggestions));
+    endStationEl.addEventListener('blur', () => handleBlur(endStationEl, endSuggestions));
+    
+    // Close suggestions when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!startStationEl.contains(e.target) && !startSuggestions.contains(e.target)) {
+            hideSuggestions(startSuggestions);
+        }
+        if (!endStationEl.contains(e.target) && !endSuggestions.contains(e.target)) {
+            hideSuggestions(endSuggestions);
+        }
     });
-  });
-
-  // Optional: Sync overlay input to main input
-  mobileInput.addEventListener('input', function(e) {
-    if (startStationEl === document.activeElement) {
-      startStationEl.value = e.target.value;
-    } else if (endStationEl === document.activeElement) {
-      endStationEl.value = e.target.value;
-    }
-  });
-})();
-// === Mobile Search Overlay Logic ===
-(function() {
-  const searchOverlay = document.getElementById('searchOverlay');
-  const mobileInput = document.getElementById('mobileStationInput');
-  const mobileSuggestionBox = document.getElementById('mobileSuggestionBox');
-  const startStationEl = document.getElementById('startStation');
-  const endStationEl = document.getElementById('endStation');
-
-  // Helper: Show overlay
-  function showOverlay(initialValue = '', targetInput) {
-    searchOverlay.style.display = 'flex';
-    mobileInput.value = initialValue;
-    mobileInput.dataset.target = targetInput.id;
-    setTimeout(() => {
-      mobileInput.focus();
-      mobileInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 100);
-    updateSuggestions(initialValue);
-  }
-
-  // Helper: Hide overlay
-  function hideOverlay() {
-    searchOverlay.style.display = 'none';
-    mobileInput.value = '';
-    mobileSuggestionBox.innerHTML = '';
-    mobileInput.dataset.target = '';
-  }
-
-  // Helper: Update suggestions (at least 2 or 3 if space)
-  function updateSuggestions(query) {
-    let suggestions = window.allStations || [];
-    if (query) {
-      suggestions = suggestions.filter(s => s.toLowerCase().includes(query.toLowerCase()));
-    }
-    // Decide how many suggestions to show based on viewport height
-    let minCount = window.innerHeight < 500 ? 2 : 3;
-    suggestions = suggestions.slice(0, Math.max(minCount, suggestions.length));
-    mobileSuggestionBox.innerHTML = suggestions.map(station => `<div class="suggestion-item">${station}</div>`).join('');
-  }
-
-  // Suggestion click
-  mobileSuggestionBox.addEventListener('click', function(e) {
-    if (e.target.classList.contains('suggestion-item')) {
-      const value = e.target.textContent;
-      const targetId = mobileInput.dataset.target;
-      if (targetId === 'startStation') {
-        startStationEl.value = value;
-        startStationEl.focus();
-      } else if (targetId === 'endStation') {
-        endStationEl.value = value;
-        endStationEl.focus();
-      }
-      hideOverlay();
-    }
-  });
-
-  // Input events
-  mobileInput.addEventListener('input', function(e) {
-    updateSuggestions(e.target.value);
-  });
-
-  // Hide overlay on blur (with delay for click)
-  mobileInput.addEventListener('blur', function() {
-    setTimeout(hideOverlay, 200);
-  });
-
-  // Show overlay on main input focus (mobile only)
-  function isMobile() {
-    return window.innerWidth < 700;
-  }
-  [startStationEl, endStationEl].forEach(input => {
-    input.addEventListener('focus', function(e) {
-      if (isMobile()) {
-        showOverlay(input.value, input);
-      }
-    });
-  });
-
-  // Optional: Sync overlay input to main input
-  mobileInput.addEventListener('input', function(e) {
-    const targetId = mobileInput.dataset.target;
-    if (targetId === 'startStation') {
-      startStationEl.value = e.target.value;
-    } else if (targetId === 'endStation') {
-      endStationEl.value = e.target.value;
-    }
-  });
+    
+    console.log("Mobile search ready - input stays at top, keyboard visible");
 })();
